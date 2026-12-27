@@ -1,0 +1,415 @@
+:root {
+  --ink: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.88);
+  --sky-light: #4fc3f7;
+  --sky-deep: #1e88e5;
+  --sakura: #ffc0d3;
+  --success: #c8ffe9;
+  --error: #ffd1dc;
+  --font: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  font-family: var(--font);
+  color: var(--ink);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 16px;
+  background-color: #6ab9e4;
+}
+
+/* ===== 清晰无变形全屏背景 ===== */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: url("assets/bg-4k.png") center / cover no-repeat;
+}
+
+/* ===== 樱花瓣 Canvas ===== */
+#petals {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== 居中毛玻璃登录卡片 ===== */
+.login-card {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  margin-left: clamp(16px, calc(22vw - 216px), 380px);
+  width: min(400px, 90vw);
+  padding: 40px 34px 32px;
+  border-radius: 24px;
+  background: rgba(12, 38, 68, 0.22);
+  -webkit-backdrop-filter: blur(6px) saturate(130%);
+  backdrop-filter: blur(6px) saturate(130%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow:
+    0 20px 50px rgba(5, 25, 50, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 玻璃左上到右下白色高光渐变 */
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16),
+    rgba(255, 255, 255, 0) 55%
+  );
+  pointer-events: none;
+  z-index: -1;
+}
+
+.login-card.shake {
+  animation: shake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(8px); }
+  54% { transform: translateX(-6px); }
+  72% { transform: translateX(5px); }
+  88% { transform: translateX(-2px); }
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 25, 50, 0.55);
+}
+
+.subtitle {
+  margin-top: 8px;
+  font-size: 13.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 6px rgba(0, 25, 50, 0.6);
+}
+
+/* ===== 玻璃质感浮动标签输入框 ===== */
+.field {
+  position: relative;
+  margin-bottom: 18px;
+}
+
+.field-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.field-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 20px 16px 6px 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(10, 32, 60, 0.28);
+  font-family: inherit;
+  font-size: 15px;
+  color: #ffffff;
+  text-shadow: 0 1px 3px rgba(0, 25, 50, 0.5);
+  outline: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.field.has-action input {
+  padding-right: 46px;
+}
+
+.field input:hover {
+  background: rgba(10, 32, 60, 0.34);
+}
+
+.field input:focus {
+  background: rgba(10, 32, 60, 0.4);
+  border-color: var(--sakura);
+  box-shadow: 0 0 0 3.5px rgba(255, 192, 211, 0.48);
+}
+
+.field input:focus-visible {
+  outline: none;
+}
+
+/* 防止浏览器自动填充破坏玻璃背景色 */
+.field input:-webkit-autofill,
+.field input:-webkit-autofill:hover,
+.field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+.field label {
+  position: absolute;
+  left: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 25, 50, 0.55);
+  pointer-events: none;
+  transform-origin: left center;
+  transition:
+    top 0.2s ease,
+    transform 0.2s ease,
+    font-size 0.2s ease,
+    color 0.2s ease;
+}
+
+.field input:focus ~ label,
+.field input:not(:placeholder-shown) ~ label {
+  top: 9px;
+  transform: translateY(0);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.field:focus-within .field-icon {
+  color: #ffffff;
+}
+
+/* 密码显示/隐藏按钮 */
+.toggle-pwd {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.toggle-pwd svg {
+  width: 18px;
+  height: 18px;
+}
+
+.toggle-pwd .icon-eye-off {
+  display: none;
+}
+
+.toggle-pwd[aria-pressed="true"] .icon-eye {
+  display: none;
+}
+
+.toggle-pwd[aria-pressed="true"] .icon-eye-off {
+  display: block;
+}
+
+.toggle-pwd:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ===== 提交按钮 ===== */
+.btn-submit {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--sky-light) 0%, var(--sky-deep) 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(30, 136, 229, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-submit::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s ease;
+}
+
+.btn-submit:hover:not(:disabled)::before {
+  left: 140%;
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 14px 30px rgba(30, 136, 229, 0.46);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit:disabled {
+  cursor: wait;
+  opacity: 0.88;
+}
+
+.spinner {
+  display: none;
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid rgba(255, 255, 255, 0.38);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.72s linear infinite;
+}
+
+.btn-submit.loading .btn-text {
+  display: none;
+}
+
+.btn-submit.loading .spinner {
+  display: inline-block;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ===== 状态提示 ===== */
+.msg {
+  min-height: 22px;
+  margin-top: 14px;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.45;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(0, 35, 70, 0.45);
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.msg.error {
+  color: var(--error);
+  text-shadow: 0 1px 8px rgba(90, 10, 32, 0.55);
+}
+
+.msg.success {
+  color: var(--success);
+  text-shadow: 0 1px 8px rgba(0, 58, 42, 0.5);
+}
+
+.msg.info {
+  color: #ffffff;
+}
+
+/* 键盘聚焦指示 */
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 192, 211, 0.78);
+}
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  body {
+    justify-content: center;
+  }
+
+  .bg {
+    background-position: 70% center;
+  }
+
+  .login-card {
+    margin-left: 0;
+    padding: 32px 24px 26px;
+  }
+}
+
+/* ===== 尊重减少动态效果偏好 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .login-card,
+  .login-card.shake,
+  .spinner {
+    animation: none;
+  }
+
+  .btn-submit::before {
+    transition: none;
+  }
+}
